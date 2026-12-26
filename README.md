@@ -33,6 +33,15 @@ For production metadata, set your public URL:
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```
 
+On Vercel this is optional: the metadata base automatically falls back to `VERCEL_PROJECT_PRODUCTION_URL` (production) or `VERCEL_URL` (previews) when `NEXT_PUBLIC_SITE_URL` is not set.
+
+### Vercel deployment
+
+- `vercel.json` pins the project to the `nextjs` framework with `npm ci` and `next build`, so the deployment is correct even if the Vercel project was first imported before any Next.js code existed (an "Other" framework preset fails with "No Output Directory named 'public' found").
+- `package.json` declares `"engines": { "node": "22.x" }`, matching the runtime the build is verified on.
+- Node.js 22.24+ / npm 10+, `npm ci` and `npm run build` pass from a clean clone on both Linux and Windows.
+- No environment variables are required to deploy.
+
 ## 3D background
 
 The backdrop is a decorative, fully procedural WebGL scene — no external `.glb` models, textures, environment maps, or post-processing.
@@ -116,6 +125,7 @@ src/
   lib/
     site.ts                Copy, navigation, dossiers, socials, and contact details
     network-lattice.ts     Seeded procedural cluster, edge, and pulse generator
+vercel.json                Vercel framework/install/build settings
 ```
 
 ## Editing content

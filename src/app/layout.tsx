@@ -18,8 +18,24 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+function normalizeUrl(value: string | undefined) {
+  const trimmed = value?.trim().replace(/\/+$/, "");
+  if (!trimmed) return "";
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
+/*
+ * Canonical site URL for metadata:
+ * 1. NEXT_PUBLIC_SITE_URL (explicit custom domain, optional protocol)
+ * 2. Vercel's production domain (VERCEL_PROJECT_PRODUCTION_URL)
+ * 3. Vercel's per-deployment URL (VERCEL_URL, preview builds)
+ * 4. Local development fallback
+ */
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+  normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ||
+  normalizeUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
+  normalizeUrl(process.env.VERCEL_URL) ||
+  "http://localhost:3000";
 
 const title = `${site.name} — ${site.role}`;
 
